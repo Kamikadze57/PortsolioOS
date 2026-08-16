@@ -1,0 +1,43 @@
+.container {
+  background-color: #0e0e0e;
+  color: #dbdbdb;
+  font-family: Courier;
+  font-size: 16px;
+  padding: 40px;
+  width: 100vw;
+  height: 100vh;
+  box-sizing: border-box;
+  line-height: 1.6;
+  user-select: none;
+}
+.header {
+  color: #cf5b06;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.biosLogo {
+  width: 50px;
+  height: 50px;
+  fill: currentColor;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.yellowText {
+  color: #ffff00;
+}
+
+.cyanText {
+  color: #00ffff;
+}
+
+.footer {
+  color: #888888;
+  margin-top: 40px;
+}

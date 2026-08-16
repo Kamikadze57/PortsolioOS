@@ -1,0 +1,143 @@
+.container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Вынесли фон в отдельный слой */
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('../../assets/background/lock-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+  transition: filter 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.6s ease;
+}
+
+/* Теперь размытие работает идеально аппаратно ускоренным методом */
+.background.blurred {
+  filter: blur(25px) brightness(0.75);
+  transform: scale(1.05); /* Легкое увеличение убирает белые края размытия */
+}
+
+.clockContainer {
+  position: relative;
+  z-index: 2;
+  margin-top: 12vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #ffffff;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  user-select: none;
+}
+
+.time {
+  font-size: 6.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.date {
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-top: 10px;
+}
+
+.authContainer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #ffffff;
+  width: 100%;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.avatarBlock {
+  width: 130px;
+  height: 130px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  margin-bottom: 16px;
+  color: #ffffff;
+}
+
+.avatarSvg {
+  width: 60%;
+  height: 60%;
+}
+
+.username {
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.userStatus {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 24px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 260px;
+}
+
+.passwordInput {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  text-align: center;
+  font-size: 1rem;
+  letter-spacing: 3px;
+  outline: none;
+  backdrop-filter: blur(10px);
+}
+
+.loginButton {
+  width: 100%;
+  padding: 8px;
+  border-radius: 4px;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  color: #000000;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.loginButton:hover {
+  background: #ffffff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
